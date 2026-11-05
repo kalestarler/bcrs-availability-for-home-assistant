@@ -11,35 +11,43 @@ It uses the same live information as the map on [recycle.gov.sg](https://www.rec
 ## What you'll need
 
 - Home Assistant 2025.2 or newer
-- [HACS](https://hacs.xyz/docs/use/download/download/) installed
+- On Home Assistant 2026.10 or older, [HACS](https://hacs.xyz/docs/use/download/download/) installed. From 2026.11, HACS is built into Home Assistant as the **Marketplace**, so there's nothing extra to install.
+
+Not sure which version you have? Go to **Settings → About**.
 
 ## Install
 
-You only do this once.
+BCRS Availability is in the HACS store, so you can just search for it. You only do this once.
 
-### 1. Add this repository to HACS
+### Home Assistant 2026.11 or newer
 
-1. In Home Assistant, click **HACS** in the sidebar.
-2. Click the **⋮** menu in the top-right corner and choose **Custom repositories**.
-3. In **Repository**, paste:
-   ```
-   https://github.com/kalestarler/bcrs-availability-for-home-assistant
-   ```
-4. In **Type**, choose **Integration**.
-5. Click **Add**, then close the dialog.
+1. Go to **Settings → Marketplace**. If this is your first time there, accept the warning.
+2. Search for **BCRS Availability** and select it.
+3. Select **Install**, check the version, then select **Install** again.
 
-### 2. Download it
+The setup page usually opens by itself, so you can continue from step 4 of [Add a BCRS machine](#add-a-bcrs-machine). If it doesn't, Home Assistant may need a restart: look under **Settings → System → Repairs**.
 
-1. In HACS, search for **BCRS Availability** and click it.
-2. Click **Download** (bottom right), then **Download** again to confirm.
+### Home Assistant 2026.10 or older
 
-### 3. Restart Home Assistant
+1. Click **HACS** in the sidebar.
+2. Search for **BCRS Availability** and click it.
+3. Click **Download** (bottom right), then **Download** again to confirm.
+4. Go to **Settings → System**, click the **power icon** in the top-right corner, and choose **Restart Home Assistant**.
 
-1. Go to **Settings → System**.
-2. Click the **power icon** in the top-right corner.
-3. Choose **Restart Home Assistant**.
+Wait a minute or two for it to come back, then [add a BCRS machine](#add-a-bcrs-machine).
 
-Wait a minute or two for it to come back.
+### If search doesn't find it
+
+First, check that your Home Assistant's country is set to **Singapore**, under **Settings → System → Home information**. This integration is marked as Singapore-only.
+
+If it still doesn't appear, add it using its GitHub link, then follow the steps above for your version:
+
+```
+https://github.com/kalestarler/bcrs-availability-for-home-assistant
+```
+
+- **Home Assistant 2026.11 or newer:** in **Settings → Marketplace**, select **Add from link** (top right), paste the link under **GitHub link**, and select **Add**. If you're asked to connect a GitHub account, follow the prompts.
+- **Home Assistant 2026.10 or older:** in **HACS**, click the **⋮** menu (top right) and choose **Custom repositories**. Paste the link into **Repository**, choose **Integration** under **Type**, click **Add**, then close the dialog.
 
 ## Add a BCRS machine
 
@@ -102,7 +110,7 @@ Then remove the old one:
 
 ## Fancier cards
 
-If you use these popular HACS card collections, you can copy a ready-made card:
+If you use these popular card collections from HACS or the Marketplace, you can copy a ready-made card:
 
 - [Bubble Card version](cards/bubble-card.yaml): green, amber or red status pill plus today's hours
 - [Mushroom version](cards/mushroom-card.yaml): coloured icon with status and today's hours
@@ -128,7 +136,7 @@ This is a personal project. It's not affiliated with or endorsed by NEA, BCRS Lt
 
 Postal code search uses [OneMap](https://www.onemap.gov.sg/). The icon uses the recycle symbol from [Material Design Icons](https://pictogrammers.com/library/mdi/) (Apache 2.0).
 
-It's only listed in HACS for Home Assistant instances set to Singapore, since BCRS machines only exist there.
+It's marked as Singapore-only in HACS, since BCRS machines only exist there.
 
 [MIT licence](LICENSE).
 

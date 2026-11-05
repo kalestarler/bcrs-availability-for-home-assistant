@@ -1,4 +1,4 @@
-# Mushroom template card (needs Mushroom v5+ from HACS).
+# Mushroom template card (needs Mushroom v5+ from HACS or the Marketplace).
 # Replace "fairprice_tampines_mall" with your machine's name in the 2 entity lines,
 # and change `primary` to whatever you want shown.
 type: custom:mushroom-template-card

@@ -1,4 +1,4 @@
-# Bubble Card button (needs Bubble Card v3.4+ from HACS).
+# Bubble Card button (needs Bubble Card v3.4+ from HACS or the Marketplace).
 # Replace "fairprice_tampines_mall" with your machine's name in the 3 entity lines,
 # and change `name` to whatever you want shown.
 type: custom:bubble-card

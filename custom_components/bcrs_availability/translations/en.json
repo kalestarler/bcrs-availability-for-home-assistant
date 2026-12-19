@@ -32,12 +32,15 @@
         "state": {
           "available": "Available",
           "filling_fast": "Filling fast",
+          "maybe_full": "Maybe full",
           "closed": "Closed",
           "maintenance": "Maintenance",
           "full": "Full",
           "out_of_service": "Out of service",
           "removed": "Removed",
-          "not_launched": "Not launched"
+          "not_launched": "Not launched",
+          "stale": "Not reporting",
+          "unrecognised": "Unrecognised"
         },
         "state_attributes": {
           "machine_status": { "name": "Machine status (raw)" },
@@ -47,6 +50,9 @@
       },
       "hours_today": {
         "name": "Hours today"
+      },
+      "last_reading": {
+        "name": "Last reading"
       }
     }
   }

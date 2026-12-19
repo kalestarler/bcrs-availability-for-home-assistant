@@ -6,16 +6,22 @@
         "state": {
           "available": "mdi:recycle",
           "filling_fast": "mdi:gauge",
+          "maybe_full": "mdi:delete-clock",
           "closed": "mdi:store-off",
           "maintenance": "mdi:wrench",
           "full": "mdi:delete-alert",
           "out_of_service": "mdi:alert-circle",
           "removed": "mdi:close-circle",
-          "not_launched": "mdi:clock-outline"
+          "not_launched": "mdi:clock-outline",
+          "stale": "mdi:clock-alert-outline",
+          "unrecognised": "mdi:help-circle"
         }
       },
       "hours_today": {
         "default": "mdi:clock-outline"
+      },
+      "last_reading": {
+        "default": "mdi:update"
       }
     }
   }

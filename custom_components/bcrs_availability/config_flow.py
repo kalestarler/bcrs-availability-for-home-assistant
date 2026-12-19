@@ -18,8 +18,9 @@ from homeassistant.helpers.selector import (
     TextSelector,
 )
 
-from .api import BcrsApiError, async_geocode_postal_code, async_get_all_machines, distance_m
+from .api import BcrsApiError, async_geocode_postal_code, async_get_all_machines
 from .const import CONF_PLACE, DOMAIN, MAX_NAME_MATCHES, MAX_NEARBY_MATCHES
+from .machines import distance_m, normalise
 
 CONF_SEARCH = "search"
 CONF_MACHINE = "machine"
@@ -81,8 +82,10 @@ class BcrsConfigFlow(ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             machine = self._matches[int(user_input[CONF_MACHINE])]
             place = machine["place"]
-            await self.async_set_unique_id(" ".join(place.lower().split()))
+            await self.async_set_unique_id(normalise(place))
             self._abort_if_unique_id_configured()
+            # A machine that was renamed keeps its old unique ID, so check names too.
+            self._async_abort_entries_match({CONF_PLACE: place})
             return self.async_create_entry(
                 title=place,
                 data={

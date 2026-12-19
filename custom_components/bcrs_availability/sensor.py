@@ -1,7 +1,8 @@
-"""Status and opening hours sensors for a BCRS machine."""
+"""Status, opening hours and reading time sensors for a BCRS machine."""
 
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Any
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity
@@ -13,7 +14,7 @@ from homeassistant.util import dt as dt_util
 
 from .const import DOMAIN
 from .coordinator import BcrsConfigEntry, BcrsCoordinator
-from .status import STATUSES, hours_today, machine_status
+from .status import STATUSES, hours_today, machine_status, reading_time
 
 PARALLEL_UPDATES = 0
 
@@ -25,7 +26,13 @@ async def async_setup_entry(
 ) -> None:
     """Add the sensors for one machine."""
     coordinator = entry.runtime_data
-    async_add_entities([BcrsStatusSensor(coordinator), BcrsHoursTodaySensor(coordinator)])
+    async_add_entities(
+        [
+            BcrsStatusSensor(coordinator),
+            BcrsHoursTodaySensor(coordinator),
+            BcrsLastReadingSensor(coordinator),
+        ]
+    )
 
 
 class BcrsEntity(CoordinatorEntity[BcrsCoordinator]):
@@ -82,3 +89,16 @@ class BcrsHoursTodaySensor(BcrsEntity, SensorEntity):
     @property
     def native_value(self) -> str:
         return hours_today(self.coordinator.data, dt_util.utcnow()) or "Not listed"
+
+
+class BcrsLastReadingSensor(BcrsEntity, SensorEntity):
+    """When recycle.gov.sg copied the machine's reading, often hours before it's asked."""
+
+    _attr_device_class = SensorDeviceClass.TIMESTAMP
+
+    def __init__(self, coordinator: BcrsCoordinator) -> None:
+        super().__init__(coordinator, "last_reading")
+
+    @property
+    def native_value(self) -> datetime | None:
+        return reading_time(self.coordinator.data)

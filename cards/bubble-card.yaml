@@ -25,8 +25,8 @@ sub_button:
       action: more-info
 styles: |
   {% set colour = {'available': 'var(--green-color)', 'filling_fast': 'var(--amber-color)',
-    'maintenance': 'var(--orange-color)', 'full': 'var(--red-color)', 'out_of_service': 'var(--red-color)',
-    'removed': 'var(--red-color)'}.get(states(entity), 'var(--disabled-color)') %}
+    'maybe_full': 'var(--orange-color)', 'maintenance': 'var(--orange-color)', 'full': 'var(--red-color)',
+    'out_of_service': 'var(--red-color)', 'removed': 'var(--red-color)'}.get(states(entity), 'var(--disabled-color)') %}
   .bubble-sub-button-1 {
     background-color: {{ colour }} !important;
   }

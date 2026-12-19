@@ -63,7 +63,7 @@ Do this for each machine you want to track.
 6. Pick your machine from the list, then click **Submit**.
 7. Optionally choose an area, then click **Finish**.
 
-The machine now shows up under **Settings → Devices & services → BCRS Availability**, with two sensors such as *FairPrice Tampines Mall Status* and *FairPrice Tampines Mall Hours today*.
+The machine now shows up under **Settings → Devices & services → BCRS Availability**, with sensors such as *FairPrice Tampines Mall Status* and *FairPrice Tampines Mall Hours today*.
 
 ## Put it on your dashboard
 
@@ -76,27 +76,41 @@ Want a nicer-looking card? See [Fancier cards](#fancier-cards) below.
 
 ## What you get
 
-Each machine you add shows up as a device with two sensors:
+Each machine you add shows up as a device with three sensors:
 
 | Sensor | Example |
 |---|---|
 | **Status** | Available |
-| **Hours today** | 10 am - 10 pm |
+| **Hours today** | 10 am – 10 pm |
+| **Last reading** | 3 hours ago |
 
 The status can be:
 
 | Status | Meaning |
 |---|---|
 | **Available** | Working, and the shop is open |
-| **Filling fast** | Over 75% full (only some machines report this) |
+| **Filling fast** | Over 75% full, or at least 50% on a reading over 2 hours old |
+| **Maybe full** | Said 80% or more, or full, but the reading is over 2 hours old, so it may have been emptied since |
 | **Closed** | Outside the shop's opening hours |
 | **Maintenance** | Being cleaned or serviced |
 | **Full** | Machine is full |
 | **Out of service** | Broken or offline |
 | **Removed** | No longer in service |
 | **Not launched** | Not open yet |
+| **Not reporting** | The machine's reading is over a day old, so it has probably stopped reporting |
+| **Unrecognised** | recycle.gov.sg sent a status this integration doesn't know yet. The raw status is in the sensor's *Machine status (raw)* attribute |
 
-It checks for updates every 5 minutes.
+### How fresh is the status?
+
+recycle.gov.sg doesn't show each machine's live reading. It copies all the machines' readings every few hours (every 4.8 hours on average), so a reading can be hours old. **Last reading** shows when that was.
+
+A reading up to 2 hours old is shown as it is. An older one is read cautiously: machines that said they were full are often emptied in the meantime, and ones that said 80% have often filled up. So an old reading of 80% or full shows as **Maybe full**.
+
+It checks for updates every 15 minutes, since asking more often only finds the same copy.
+
+### Renamed machines
+
+recycle.gov.sg sometimes renames machines without moving them (about 60 on 1 December 2026, such as *Cold Storage …* becoming *CS Fresh …*). When your machine is no longer listed by its name, the integration follows it to the machine within 30 m whose name is most alike, and keeps tracking that one. Your entity IDs stay the same, so dashboards and automations keep working. The device takes the new name, unless you renamed it yourself, and the Home Assistant log says which machine it followed.
 
 ## Switching or removing a machine
 
@@ -124,7 +138,11 @@ To use one:
 
 ## Something not working?
 
-**Status shows "Unavailable".** Either recycle.gov.sg is down (wait a few minutes), or the machine has been renamed or removed on the site. Go to **Settings → Devices & services → BCRS Availability**. If it says the machine is "no longer listed", delete it and add it again.
+**Status shows "Unavailable".** Either recycle.gov.sg is down (wait a few minutes), or the machine has been removed from the site. Go to **Settings → Devices & services → BCRS Availability**. If it says the machine is "no longer listed", delete it and add another one. Renamed machines are followed automatically (see [Renamed machines](#renamed-machines)).
+
+**Status shows "Not reporting".** recycle.gov.sg hasn't had a new reading from the machine for over a day. The machine may still work, but there's no way to tell from here.
+
+**Postal code search says "Couldn't reach recycle.gov.sg".** Versions before 0.2.0 searched OneMap directly, which now needs an account. Update to the latest version.
 
 **Hours today shows "Not listed".** The site doesn't publish opening hours for that machine. Its status still works.
 
@@ -132,9 +150,9 @@ To use one:
 
 ## About
 
-This is a personal project. It's not affiliated with or endorsed by NEA, BCRS Ltd or recycle.gov.sg. It reads the public website's map data, which isn't an official API, so it may break if the website changes. To keep it polite, it checks each machine at most every 5 minutes.
+This is a personal project. It's not affiliated with or endorsed by NEA, BCRS Ltd or recycle.gov.sg. It reads the public website's map data, which isn't an official API, so it may break if the website changes. To keep it polite, it checks each machine at most every 15 minutes.
 
-Postal code search uses [OneMap](https://www.onemap.gov.sg/). The icon uses the recycle symbol from [Material Design Icons](https://pictogrammers.com/library/mdi/) (Apache 2.0).
+Postal code search uses recycle.gov.sg's own location search, which is backed by [OneMap](https://www.onemap.gov.sg/). The icon uses the recycle symbol from [Material Design Icons](https://pictogrammers.com/library/mdi/) (Apache 2.0).
 
 It's marked as Singapore-only in HACS, since BCRS machines only exist there.
 
@@ -142,4 +160,4 @@ It's marked as Singapore-only in HACS, since BCRS machines only exist there.
 
 ### For developers
 
-The status logic is in [`status.py`](custom_components/bcrs_availability/status.py), with tests you can run using `python3 -m unittest discover tests` (no Home Assistant needed). Machines are found by their saved coordinates plus exact name, not by the site's internal IDs, because recycle.gov.sg reissues those IDs.
+The status logic is in [`status.py`](custom_components/bcrs_availability/status.py), and finding a machine (including following renames) is in [`machines.py`](custom_components/bcrs_availability/machines.py). Run the tests with `python3 -m unittest discover tests` (no Home Assistant needed). Most cases are in [`tests/cases.json`](tests/cases.json). Machines are found by their saved coordinates plus exact name, not by the site's internal IDs, because recycle.gov.sg reissues those IDs.

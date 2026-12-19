@@ -1,0 +1,858 @@
+{
+  "_note": "Copied from the Can or Not? app's shared test cases (status, open, hoursToday, renames), so the integration and the app read recycle.gov.sg the same way. Copy them again when the app's cases change. Hours follow what recycle.gov.sg sends: day 0 is Sunday. 2026-11-04 is a Wednesday. In status, updated is recycle.gov.sg's openStatusUpdatedAt, when it copied the reading: one over two hours old, or with no time, is read cautiously. One over a day old (24 hours) means the machine has stopped reporting, so a fill, FULL or RUNNING reads as stale unless the place is closed; status words like OFFLINE still win. In renames, a saved machine no longer listed by its name takes another listed machine within 30 m that isn't saved too: the one whose name shares the most words with it (words are runs of letters and digits), then the nearest, as recycle.gov.sg renamed about 60 machines in place on 2026-12-01.",
+  "hours": {
+    "none": null,
+    "always": {
+      "alwaysOpen": true
+    },
+    "noPeriods": {
+      "alwaysOpen": false,
+      "periods": []
+    },
+    "noClose": {
+      "alwaysOpen": false,
+      "periods": [
+        {
+          "open": {
+            "day": 0,
+            "time": "0000"
+          }
+        }
+      ]
+    },
+    "mall": {
+      "alwaysOpen": false,
+      "periods": [
+        {
+          "open": {
+            "day": 1,
+            "time": "0800"
+          },
+          "close": {
+            "day": 1,
+            "time": "2300"
+          }
+        },
+        {
+          "open": {
+            "day": 2,
+            "time": "0800"
+          },
+          "close": {
+            "day": 2,
+            "time": "2300"
+          }
+        },
+        {
+          "open": {
+            "day": 3,
+            "time": "0800"
+          },
+          "close": {
+            "day": 3,
+            "time": "2300"
+          }
+        },
+        {
+          "open": {
+            "day": 4,
+            "time": "0800"
+          },
+          "close": {
+            "day": 4,
+            "time": "2300"
+          }
+        },
+        {
+          "open": {
+            "day": 5,
+            "time": "0800"
+          },
+          "close": {
+            "day": 5,
+            "time": "2300"
+          }
+        },
+        {
+          "open": {
+            "day": 6,
+            "time": "0800"
+          },
+          "close": {
+            "day": 6,
+            "time": "2300"
+          }
+        },
+        {
+          "open": {
+            "day": 0,
+            "time": "0800"
+          },
+          "close": {
+            "day": 0,
+            "time": "2300"
+          }
+        }
+      ],
+      "weekdayText": [
+        "Monday: 08:00 AM - 11:00 PM",
+        "Tuesday: 08:00 AM - 11:00 PM",
+        "Wednesday: 08:30 AM - 10:30 PM",
+        "Thursday: 08:00 AM - 11:00 PM",
+        "Friday: 08:00 AM - 11:00 PM",
+        "Saturday: 10:00 AM - 11:00 PM",
+        "Sunday: "
+      ]
+    },
+    "overnight": {
+      "alwaysOpen": false,
+      "periods": [
+        {
+          "open": {
+            "day": 6,
+            "time": "2200"
+          },
+          "close": {
+            "day": 0,
+            "time": "0200"
+          }
+        }
+      ]
+    }
+  },
+  "status": [
+    {
+      "machineStatus": "0",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "available"
+    },
+    {
+      "machineStatus": "75",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "available"
+    },
+    {
+      "machineStatus": "76",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "filling_fast"
+    },
+    {
+      "machineStatus": 80,
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "filling_fast"
+    },
+    {
+      "machineStatus": " 80 ",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "filling_fast"
+    },
+    {
+      "machineStatus": "100",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "full"
+    },
+    {
+      "machineStatus": "120",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "full"
+    },
+    {
+      "machineStatus": "50",
+      "hours": "mall",
+      "at": "2026-11-04T23:30:00+08:00",
+      "updated": "2026-11-04T15:20:00.000Z",
+      "expected": "closed"
+    },
+    {
+      "machineStatus": "100",
+      "hours": "mall",
+      "at": "2026-11-04T23:30:00+08:00",
+      "updated": "2026-11-04T15:20:00.000Z",
+      "expected": "full"
+    },
+    {
+      "machineStatus": "FULL",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "full"
+    },
+    {
+      "machineStatus": "full",
+      "hours": "mall",
+      "at": "2026-11-04T23:30:00+08:00",
+      "updated": "2026-11-04T15:20:00.000Z",
+      "expected": "full"
+    },
+    {
+      "machineStatus": "OFFLINE",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "out_of_service"
+    },
+    {
+      "machineStatus": "ERROR",
+      "hours": "mall",
+      "at": "2026-11-04T23:30:00+08:00",
+      "updated": "2026-11-04T15:20:00.000Z",
+      "expected": "out_of_service"
+    },
+    {
+      "machineStatus": "out of service",
+      "hours": "none",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "out_of_service"
+    },
+    {
+      "machineStatus": "OUT-OF-SERVICE",
+      "hours": "none",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "out_of_service"
+    },
+    {
+      "machineStatus": "UNAVAILABLE",
+      "hours": "none",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "out_of_service"
+    },
+    {
+      "machineStatus": "SUSPENDED",
+      "hours": "none",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "out_of_service"
+    },
+    {
+      "machineStatus": "REMOVED",
+      "hours": "none",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "removed"
+    },
+    {
+      "machineStatus": "DECOMMISSIONED",
+      "hours": "none",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "removed"
+    },
+    {
+      "machineStatus": "MAINTENANCE",
+      "hours": "none",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "maintenance"
+    },
+    {
+      "machineStatus": "under maintenance",
+      "hours": "none",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "maintenance"
+    },
+    {
+      "machineStatus": "CLEANING",
+      "hours": "none",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "maintenance"
+    },
+    {
+      "machineStatus": "IN_SERVICE",
+      "hours": "none",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "maintenance"
+    },
+    {
+      "machineStatus": "COMING SOON",
+      "hours": "none",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "not_launched"
+    },
+    {
+      "machineStatus": "PRE_LAUNCH",
+      "hours": "none",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "not_launched"
+    },
+    {
+      "machineStatus": "RUNNING",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "available"
+    },
+    {
+      "machineStatus": "RUNNING",
+      "hours": "mall",
+      "at": "2026-11-04T23:30:00+08:00",
+      "updated": "2026-11-04T15:20:00.000Z",
+      "expected": "closed"
+    },
+    {
+      "machineStatus": null,
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "available"
+    },
+    {
+      "machineStatus": null,
+      "hours": "mall",
+      "at": "2026-11-04T23:30:00+08:00",
+      "updated": "2026-11-04T15:20:00.000Z",
+      "expected": "closed"
+    },
+    {
+      "machineStatus": "",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "available"
+    },
+    {
+      "machineStatus": "BROKEN",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "unrecognised"
+    },
+    {
+      "machineStatus": "Kaput",
+      "hours": "none",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T03:50:00.000Z",
+      "expected": "unrecognised"
+    },
+    {
+      "machineStatus": "BROKEN",
+      "hours": "mall",
+      "at": "2026-11-04T23:30:00+08:00",
+      "updated": "2026-11-04T15:20:00.000Z",
+      "expected": "closed"
+    },
+    {
+      "machineStatus": "30",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T00:00:00.000Z",
+      "expected": "available"
+    },
+    {
+      "machineStatus": "40",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T00:00:00.000Z",
+      "expected": "available"
+    },
+    {
+      "machineStatus": "50",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T00:00:00.000Z",
+      "expected": "filling_fast"
+    },
+    {
+      "machineStatus": 70,
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T00:00:00.000Z",
+      "expected": "filling_fast"
+    },
+    {
+      "machineStatus": "80",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T00:00:00.000Z",
+      "expected": "maybe_full"
+    },
+    {
+      "machineStatus": "90",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T00:00:00.000Z",
+      "expected": "maybe_full"
+    },
+    {
+      "machineStatus": "100",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T00:00:00.000Z",
+      "expected": "maybe_full"
+    },
+    {
+      "machineStatus": "FULL",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T00:00:00.000Z",
+      "expected": "maybe_full"
+    },
+    {
+      "machineStatus": "90",
+      "hours": "mall",
+      "at": "2026-11-04T23:30:00+08:00",
+      "updated": "2026-11-04T11:30:00.000Z",
+      "expected": "closed"
+    },
+    {
+      "machineStatus": "FULL",
+      "hours": "mall",
+      "at": "2026-11-04T23:30:00+08:00",
+      "updated": "2026-11-04T11:30:00.000Z",
+      "expected": "closed"
+    },
+    {
+      "machineStatus": "RUNNING",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T00:00:00.000Z",
+      "expected": "available"
+    },
+    {
+      "machineStatus": "OFFLINE",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T00:00:00.000Z",
+      "expected": "out_of_service"
+    },
+    {
+      "machineStatus": "70",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T02:00:00.000Z",
+      "expected": "available"
+    },
+    {
+      "machineStatus": "70",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T01:59:00.000Z",
+      "expected": "filling_fast"
+    },
+    {
+      "machineStatus": "100",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T02:00:00.000Z",
+      "expected": "full"
+    },
+    {
+      "machineStatus": "100",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T01:59:00.000Z",
+      "expected": "maybe_full"
+    },
+    {
+      "machineStatus": "100",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-04T04:05:00.000Z",
+      "expected": "full"
+    },
+    {
+      "machineStatus": "100",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "expected": "maybe_full"
+    },
+    {
+      "machineStatus": "20",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "expected": "available"
+    },
+    {
+      "machineStatus": "10",
+      "hours": "always",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-03T04:30:00.000Z",
+      "expected": "available"
+    },
+    {
+      "machineStatus": "90",
+      "hours": "always",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-03T04:30:00.000Z",
+      "expected": "maybe_full"
+    },
+    {
+      "machineStatus": "90",
+      "hours": "always",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-03T04:00:00.000Z",
+      "expected": "maybe_full"
+    },
+    {
+      "machineStatus": "10",
+      "hours": "always",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-03T03:59:00.000Z",
+      "expected": "stale"
+    },
+    {
+      "machineStatus": "90",
+      "hours": "always",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-10-24T03:27:00.000Z",
+      "expected": "stale"
+    },
+    {
+      "machineStatus": 90,
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-02T04:00:00.000Z",
+      "expected": "stale"
+    },
+    {
+      "machineStatus": "90",
+      "hours": "mall",
+      "at": "2026-11-04T23:30:00+08:00",
+      "updated": "2026-11-02T04:00:00.000Z",
+      "expected": "closed"
+    },
+    {
+      "machineStatus": "FULL",
+      "hours": "always",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-02T04:00:00.000Z",
+      "expected": "stale"
+    },
+    {
+      "machineStatus": "FULL",
+      "hours": "mall",
+      "at": "2026-11-04T23:30:00+08:00",
+      "updated": "2026-11-02T04:00:00.000Z",
+      "expected": "closed"
+    },
+    {
+      "machineStatus": "RUNNING",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-02T04:00:00.000Z",
+      "expected": "stale"
+    },
+    {
+      "machineStatus": "OFFLINE",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-02T04:00:00.000Z",
+      "expected": "out_of_service"
+    },
+    {
+      "machineStatus": "MAINTENANCE",
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": "2026-11-02T04:00:00.000Z",
+      "expected": "maintenance"
+    },
+    {
+      "machineStatus": "10",
+      "hours": "always",
+      "at": "2026-11-04T12:00:00+08:00",
+      "updated": null,
+      "expected": "available"
+    }
+  ],
+  "open": [
+    {
+      "hours": "none",
+      "at": "2026-11-04T03:00:00+08:00",
+      "expected": true
+    },
+    {
+      "hours": "always",
+      "at": "2026-11-04T03:00:00+08:00",
+      "expected": true
+    },
+    {
+      "hours": "noPeriods",
+      "at": "2026-11-04T03:00:00+08:00",
+      "expected": true
+    },
+    {
+      "hours": "noClose",
+      "at": "2026-11-04T03:00:00+08:00",
+      "expected": true
+    },
+    {
+      "hours": "mall",
+      "at": "2026-11-04T07:59:00+08:00",
+      "expected": false
+    },
+    {
+      "hours": "mall",
+      "at": "2026-11-04T08:00:00+08:00",
+      "expected": true
+    },
+    {
+      "hours": "mall",
+      "at": "2026-11-04T22:59:00+08:00",
+      "expected": true
+    },
+    {
+      "hours": "mall",
+      "at": "2026-11-04T23:00:00+08:00",
+      "expected": false
+    },
+    {
+      "hours": "mall",
+      "at": "2026-11-04T04:00:00Z",
+      "expected": true
+    },
+    {
+      "hours": "mall",
+      "at": "2026-11-03T23:30:00Z",
+      "expected": false
+    },
+    {
+      "hours": "overnight",
+      "at": "2026-11-07T23:00:00+08:00",
+      "expected": true
+    },
+    {
+      "hours": "overnight",
+      "at": "2026-11-08T01:00:00+08:00",
+      "expected": true
+    },
+    {
+      "hours": "overnight",
+      "at": "2026-11-08T03:00:00+08:00",
+      "expected": false
+    }
+  ],
+  "hoursToday": [
+    {
+      "hours": "none",
+      "at": "2026-11-04T12:00:00+08:00",
+      "expected": null
+    },
+    {
+      "hours": "always",
+      "at": "2026-11-04T12:00:00+08:00",
+      "expected": "Open 24 hours"
+    },
+    {
+      "hours": "mall",
+      "at": "2026-11-03T12:00:00+08:00",
+      "expected": "8 am – 11 pm"
+    },
+    {
+      "hours": "mall",
+      "at": "2026-11-04T12:00:00+08:00",
+      "expected": "8:30 am – 10:30 pm"
+    },
+    {
+      "hours": "mall",
+      "at": "2026-11-07T12:00:00+08:00",
+      "expected": "10 am – 11 pm"
+    },
+    {
+      "hours": "mall",
+      "at": "2026-11-08T12:00:00+08:00",
+      "expected": null
+    },
+    {
+      "hours": "mall",
+      "at": "2026-11-03T20:00:00Z",
+      "expected": "8:30 am – 10:30 pm"
+    },
+    {
+      "hours": "overnight",
+      "at": "2026-11-04T12:00:00+08:00",
+      "expected": null
+    }
+  ],
+  "renames": [
+    {
+      "why": "renamed in place",
+      "saved": {
+        "place": "FairPrice Sembawang Shopping Centre",
+        "lat": 1.44894,
+        "lng": 103.82013
+      },
+      "otherSaved": [],
+      "listed": [
+        {
+          "place": "FairPrice Finest Sembawang Shopping Centre",
+          "lat": 1.44894,
+          "long": 103.82013
+        }
+      ],
+      "expected": "FairPrice Finest Sembawang Shopping Centre"
+    },
+    {
+      "why": "still listed by its name, however it's spaced",
+      "saved": {
+        "place": "FairPrice Sembawang Shopping Centre",
+        "lat": 1.44894,
+        "lng": 103.82013
+      },
+      "otherSaved": [],
+      "listed": [
+        {
+          "place": "FAIRPRICE  Sembawang Shopping Centre",
+          "lat": 1.44894,
+          "long": 103.82013
+        },
+        {
+          "place": "FairPrice Finest Sembawang Shopping Centre",
+          "lat": 1.44894,
+          "long": 103.82013
+        }
+      ],
+      "expected": null
+    },
+    {
+      "why": "nothing near",
+      "saved": {
+        "place": "FairPrice Sembawang Shopping Centre",
+        "lat": 1.44894,
+        "lng": 103.82013
+      },
+      "otherSaved": [],
+      "listed": [],
+      "expected": null
+    },
+    {
+      "why": "too far to be the same machine",
+      "saved": {
+        "place": "FairPrice Sembawang Shopping Centre",
+        "lat": 1.44894,
+        "lng": 103.82013
+      },
+      "otherSaved": [],
+      "listed": [
+        {
+          "place": "FairPrice Finest Sembawang Shopping Centre",
+          "lat": 1.449345,
+          "long": 103.82013
+        }
+      ],
+      "expected": null
+    },
+    {
+      "why": "a little way off still counts",
+      "saved": {
+        "place": "FairPrice Sembawang Shopping Centre",
+        "lat": 1.44894,
+        "lng": 103.82013
+      },
+      "otherSaved": [],
+      "listed": [
+        {
+          "place": "FairPrice Finest Sembawang Shopping Centre",
+          "lat": 1.449165,
+          "long": 103.82013
+        }
+      ],
+      "expected": "FairPrice Finest Sembawang Shopping Centre"
+    },
+    {
+      "why": "never takes over another saved machine",
+      "saved": {
+        "place": "FairPrice Sembawang Shopping Centre",
+        "lat": 1.44894,
+        "lng": 103.82013
+      },
+      "otherSaved": [
+        "Sembawang Shopping Centre Lobby"
+      ],
+      "listed": [
+        {
+          "place": "Sembawang Shopping Centre Lobby",
+          "lat": 1.44894,
+          "long": 103.82013
+        }
+      ],
+      "expected": null
+    },
+    {
+      "why": "at the same spot, the name sharing most words",
+      "saved": {
+        "place": "Cold Storage Paragon",
+        "lat": 1.30395,
+        "lng": 103.83584
+      },
+      "otherSaved": [],
+      "listed": [
+        {
+          "place": "Starbucks B1 Kiosk",
+          "lat": 1.30395,
+          "long": 103.83584
+        },
+        {
+          "place": "CS Fresh Gold Paragon",
+          "lat": 1.30395,
+          "long": 103.83584
+        }
+      ],
+      "expected": "CS Fresh Gold Paragon"
+    },
+    {
+      "why": "a shared name beats being nearer",
+      "saved": {
+        "place": "FairPrice Sembawang Shopping Centre",
+        "lat": 1.44894,
+        "lng": 103.82013
+      },
+      "otherSaved": [],
+      "listed": [
+        {
+          "place": "Starbucks Lobby",
+          "lat": 1.44894,
+          "long": 103.82013
+        },
+        {
+          "place": "FairPrice Finest Sembawang Shopping Centre",
+          "lat": 1.449165,
+          "long": 103.82013
+        }
+      ],
+      "expected": "FairPrice Finest Sembawang Shopping Centre"
+    },
+    {
+      "why": "with names alike, the nearest",
+      "saved": {
+        "place": "FairPrice Sembawang Shopping Centre",
+        "lat": 1.44894,
+        "lng": 103.82013
+      },
+      "otherSaved": [],
+      "listed": [
+        {
+          "place": "FairPrice Xtra Sembawang Shopping Centre",
+          "lat": 1.449075,
+          "long": 103.82013
+        },
+        {
+          "place": "FairPrice Finest Sembawang Shopping Centre",
+          "lat": 1.44894,
+          "long": 103.82013
+        }
+      ],
+      "expected": "FairPrice Finest Sembawang Shopping Centre"
+    }
+  ]
+}
